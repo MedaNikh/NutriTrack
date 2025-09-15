@@ -5,6 +5,8 @@ import Home from "./Pages/Home";
 import BMI from "./Pages/BMI";
 import Progress from "./Pages/Progress";
 import MealList from "./Pages/MealListPage";
+import Workout from "./Pages/Workout";
+import Contact from "./Pages/Contact";
 
 export default function App() {
   const [user, setUser] = useState(null);
