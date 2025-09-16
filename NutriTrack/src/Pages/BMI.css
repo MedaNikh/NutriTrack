@@ -5,67 +5,111 @@
   margin-top: 60px;
   text-align: center;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e8f6ef, #f0fff1);
+  padding: 40px 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  max-width: 550px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .bmi-wrapper h2 {
-  font-size: 28px;
-  color: #2d6a4f;
+  font-size: 30px;
+  color: #1b4332;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* Input Section */
+.bmi-container {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
   margin-bottom: 20px;
 }
 
-.bmi-container {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
 .bmi-container input {
-  padding: 10px 14px;
-  border-radius: 8px;
+  padding: 12px 15px;
+  border-radius: 10px;
   border: 1px solid #ccc;
   font-size: 16px;
   transition: 0.3s;
+  background: #ffffff;
+  min-width: 120px;
 }
 
 .bmi-container input:focus {
   outline: none;
-  border-color: #2d6a4f;
-  box-shadow: 0 0 6px rgba(45, 106, 79, 0.5);
+  border-color: #40916c;
+  box-shadow: 0 0 10px rgba(64, 145, 108, 0.3);
 }
 
+/* Button Styling */
 .bmi-container button {
-  padding: 10px 20px;
+  padding: 12px 25px;
   border: none;
-  background: #2d6a4f;
+  background: linear-gradient(90deg, #2d6a4f, #40916c);
   color: white;
   font-size: 16px;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: all 0.3s ease;
+  font-weight: 500;
 }
 
 .bmi-container button:hover {
-  background: #40916c;
+  background: linear-gradient(90deg, #40916c, #52b788);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(64, 145, 108, 0.3);
 }
 
+/* Result Box */
 .bmi-result {
   margin-top: 25px;
   font-size: 18px;
-  background: #f8f9fa;
-  padding: 15px 25px;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  background: #ffffff;
+  padding: 18px 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  width: 100%;
+  max-width: 400px;
+}
+
+.bmi-result:hover {
+  transform: scale(1.02);
 }
 
 .bmi-result span {
   font-weight: bold;
-  color: #1b4332;
+  color: #2d6a4f;
 }
 
 .bmi-result .category {
-  margin-top: 8px;
+  margin-top: 10px;
   font-size: 16px;
   font-style: italic;
   color: #555;
+  display: block;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .bmi-wrapper {
+    padding: 20px 15px;
+  }
+
+  .bmi-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bmi-container input, 
+  .bmi-container button {
+    width: 100%;
+    max-width: 280px;
+  }
 }

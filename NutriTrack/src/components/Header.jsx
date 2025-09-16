@@ -8,7 +8,6 @@ export default function Header() {
     localStorage.removeItem("nutritrack-user");
     navigate("/");
   };
-
   return (
     <header style={styles.header}>
       <nav style={styles.nav}>
