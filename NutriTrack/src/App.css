@@ -7,9 +7,12 @@
 }
 
 body {
-  background: #f9fafc;
-  color: #1f2d3d;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #e3fdfd, #ffe6f7); /* same bg as your content */
+  min-height: 100vh;
 }
+
 
 /* Navbar */
 nav {
@@ -60,6 +63,17 @@ nav button:hover {
   text-align: center;
   padding: 30px;
 }
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;  /* Full screen height */
+}
+
+.content {
+  flex: 1;  /* Takes remaining space, pushing footer down */
+}
+
+
 
 /* Home Page */
 .home-container h1 {

@@ -4,7 +4,7 @@ import "./MealListPage.css";
 const meals = [
   {
     name: "Grilled Chicken Salad",
-    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcI8ycxOX4Hr19B3ErXntmkEdRdjp3GTF5-A&s", // Unsplash food image
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcI8ycxOX4Hr19B3ErXntmkEdRdjp3GTF5-A&s",
     nutrients: ["High Protein", "Low Carbs", "Rich in Vitamins"]
   },
   {
@@ -26,17 +26,19 @@ const meals = [
 
 export default function MealListPage() {
   return (
-    <div className="page-container">
-      <h1>🍴 Nutri Meals</h1>
-      <p>Choose from a variety of healthy meals packed with nutrients</p>
-      <div className="meal-list">
+    <div className="meal-page-container">
+      <h1 className="meal-title">🍴 Nutri Meals</h1>
+      <p className="meal-subtitle">Choose from a variety of healthy meals packed with nutrients</p>
+      <div className="meal-grid">
         {meals.map((meal, index) => (
           <div key={index} className="meal-card">
-            <img src={meal.image} alt={meal.name} className="meal-image" />
+            <div className="meal-img-container">
+              <img src={meal.image} alt={meal.name} className="meal-image" />
+            </div>
             <h3>{meal.name}</h3>
             <ul>
               {meal.nutrients.map((nutrient, i) => (
-                <li key={i}>{nutrient}</li>
+                <li key={i}>✅ {nutrient}</li>
               ))}
             </ul>
           </div>

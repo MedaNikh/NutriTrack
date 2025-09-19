@@ -1,15 +1,12 @@
 import React from "react";
-import Header from "../components/Header";
+
 export default function Home() {
   return (
-    <div>
-      <Header />
-      <div style={styles.wrapper}>
-        <h1 style={styles.title}>Welcome to NutriTrack 🥗</h1>
-        <p style={styles.subtitle}>
-          Track your health, meals, and progress all in one place!
-        </p>
-      </div>
+    <div style={styles.wrapper}>
+      <h1 style={styles.title}>Welcome to NutriTrack 🥗</h1>
+      <p style={styles.subtitle}>
+        Track your health, meals, and progress all in one place!
+      </p>
     </div>
   );
 }

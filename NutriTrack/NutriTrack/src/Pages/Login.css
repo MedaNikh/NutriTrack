@@ -1,0 +1,96 @@
+/* Page Centering */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #81c784, #43a047);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Card */
+.login-card {
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  width: 360px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  text-align: left;
+}
+
+/* Title */
+.login-card h2 {
+  margin-bottom: 10px;
+  text-align: center;
+  color: #1b2a41;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #607d8b;
+}
+
+/* Form */
+.login-form .form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form label {
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #37474f;
+}
+
+.login-form input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border 0.3s ease;
+}
+
+.login-form input:focus {
+  border-color: #43a047;
+  outline: none;
+  box-shadow: 0 0 6px rgba(67, 160, 71, 0.3);
+}
+
+/* Options (Remember Me + Forgot Password) */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: #546e7a;
+}
+
+.forgot-link {
+  text-decoration: none;
+  color: #43a047;
+  transition: color 0.3s ease;
+}
+
+.forgot-link:hover {
+  color: #2e7d32;
+}
+
+/* Button */
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background: #43a047;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.login-btn:hover {
+  background: #2e7d32;
+}

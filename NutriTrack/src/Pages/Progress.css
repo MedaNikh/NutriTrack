@@ -1,125 +1,153 @@
-.progress-page {
-  min-height: 100vh;
-  padding: 40px 20px;
+.progress-container {
   text-align: center;
-  background: linear-gradient(135deg, #74b9ff, #55efc4);
+  padding: 20px;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  background: #f7faff;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.progress-title {
-  font-size: 2rem;
-  font-weight: bold;
-  color: #2d3436;
-  margin-bottom: 10px;
-}
-
-.progress-subtitle {
-  font-size: 1.2rem;
-  margin-bottom: 20px;
-  color: #333;
-}
-
-/* Progress Bar Styling */
-.progress-bar-container {
-  width: 100%;
-  max-width: 500px;
-  background: #dfe6e9;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-bottom: 30px;
-}
-
-.progress-bar-fill {
-  height: 35px;
-  background: linear-gradient(90deg, #00b894, #00cec9);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  transition: width 0.5s ease-in-out;
-}
-
-/* Meal Input Section */
-.meal-input-section {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-  max-width: 500px;
-  width: 100%;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.meal-input {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  width: 150px;
-  font-size: 1rem;
-  outline: none;
-}
-
-.add-meal-btn {
-  background: #0984e3;
-  color: white;
-  border: none;
-  padding: 10px 15px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.add-meal-btn:hover {
-  background: #74b9ff;
-}
-
-/* Meals Section */
-.meals-section {
-  width: 100%;
-  max-width: 500px;
-  background: white;
-  padding: 20px;
-  border-radius: 15px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  text-align: left;
-}
-
-.meals-title {
+/* Title */
+.progress-container h2 {
+  margin-bottom: 8px;
+  color: #1f2d3d;
   font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Circular Progress */
+.progress-ring {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 15px auto;
+}
+
+.progress-ring svg {
+  width: 140px;
+  height: 140px;
+  transform: rotate(-90deg);
+}
+
+.progress-ring circle {
+  fill: none;
+  stroke-width: 10;
+  stroke: #e6e6e6;
+  r: 65;
+  cx: 70;
+  cy: 70;
+  stroke-linecap: round;
+}
+
+.progress-ring circle:nth-child(2) {
+  stroke: #4cafef;
+  stroke-dasharray: 408; /* circumference */
+  stroke-dashoffset: 408;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2d3e50;
+}
+
+/* Calories text */
+.calories {
+  font-size: 0.95rem;
   margin-bottom: 15px;
-  color: #2d3436;
+  color: #444;
 }
 
-.meals-list {
-  list-style: none;
-  padding: 0;
+/* Meal Input */
+.meal-inputs {
+  position: relative;
+  margin: 15px auto;
+  width: 260px;
 }
 
-.meal-item {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px 0;
-  border-bottom: 1px solid #eee;
-  font-size: 1.1rem;
+.meal-inputs input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+  transition: 0.3s;
 }
 
-.meal-item:last-child {
-  border-bottom: none;
+.meal-inputs input:focus {
+  border-color: #4cafef;
+  box-shadow: 0 0 4px rgba(76, 175, 239, 0.3);
 }
 
-.meal-name {
+.meal-inputs button {
+  margin-top: 8px;
+  padding: 8px 14px;
+  background: #4cafef;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 0.9rem;
   font-weight: 500;
 }
 
-.meal-calories {
-  color: #636e72;
+.meal-inputs button:hover {
+  background: #2d8dee;
 }
 
-.no-meals {
-  text-align: center;
-  color: #636e72;
-  font-style: italic;
+/* Suggestions Dropdown */
+.suggestions {
+  background: #fff;
+  border: 1px solid #ddd;
+  list-style: none;
+  padding: 4px;
+  margin: 5px 0 0;
+  border-radius: 6px;
+  max-height: 120px;
+  overflow-y: auto;
+  text-align: left;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+.suggestions li {
+  padding: 6px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.suggestions li:hover {
+  background: #f1f8ff;
+  color: #2d8dee;
+}
+
+/* Meal Cards */
+.meal-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.meal-card {
+  background: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.meal-card:hover {
+  transform: scale(1.03);
 }

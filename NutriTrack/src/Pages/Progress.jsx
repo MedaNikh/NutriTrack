@@ -1,92 +1,93 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import "./Progress.css";
 
 export default function Progress() {
-  const targetCalories = 2000;
   const [meals, setMeals] = useState([]);
-  const [totalCalories, setTotalCalories] = useState(0);
-  const [mealName, setMealName] = useState("");
-  const [mealCalories, setMealCalories] = useState("");
+  const [mealInput, setMealInput] = useState("");
+  const [consumed, setConsumed] = useState(0);
+  const goal = 2000; // daily goal
 
-  useEffect(() => {
-    const storedMeals = JSON.parse(localStorage.getItem("consumedMeals")) || [];
-    setMeals(storedMeals);
-    setTotalCalories(storedMeals.reduce((sum, meal) => sum + meal.calories, 0));
-  }, []);
-
-  const handleAddMeal = () => {
-    if (!mealName || !mealCalories || isNaN(mealCalories)) {
-      alert("Please enter valid meal name and calories!");
-      return;
-    }
-
-    const newMeal = { name: mealName, calories: parseInt(mealCalories) };
-    const updatedMeals = [...meals, newMeal];
-
-    setMeals(updatedMeals);
-    setTotalCalories(updatedMeals.reduce((sum, meal) => sum + meal.calories, 0));
-
-    localStorage.setItem("consumedMeals", JSON.stringify(updatedMeals));
-
-    // clear inputs
-    setMealName("");
-    setMealCalories("");
+  // Meal database with calories
+  const mealDatabase = {
+    rice: 130, chapati: 70, dosa: 180, idli: 60, paratha: 210, poha: 160,
+    upma: 180, pulao: 250, biryani: 300, noodles: 220, pasta: 220, bread: 80,
+    sandwich: 250, pizza: 285, burger: 295, chicken: 250, fish: 200, mutton: 294,
+    egg: 78, paneer: 265, tofu: 144, dal: 120, rajma: 127, chole: 130, sprouts: 100,
+    salad: 90, potato: 130, tomato: 22, cucumber: 16, carrot: 41, spinach: 23,
+    broccoli: 55, cauliflower: 25, apple: 52, banana: 105, orange: 62, mango: 150,
+    grapes: 69, watermelon: 30, papaya: 59, pineapple: 50, strawberry: 33, milk: 120,
+    curd: 98, buttermilk: 40, cheese: 113, butter: 102, samosa: 262, pakora: 200,
+    chips: 152, chocolate: 210, icecream: 207, cake: 240, biscuit: 50, popcorn: 100,
+    tea: 40, coffee: 60, juice: 110, smoothie: 150, cold_drink: 140, lassi: 220,
   };
 
-  const progressPercent = Math.min((totalCalories / targetCalories) * 100, 100);
+  const addMeal = () => {
+    const mealName = mealInput.trim().toLowerCase();
+    if (!mealName) return;
+    if (mealDatabase[mealName]) {
+      const calories = mealDatabase[mealName];
+      setMeals([...meals, { name: mealName, calories }]);
+      setConsumed(consumed + calories);
+      setMealInput("");
+    } else {
+      alert("Meal not found! Try another food.");
+    }
+  };
+
+  const progress = Math.min((consumed / goal) * 100, 100).toFixed(1);
+  const suggestedMeals = Object.keys(mealDatabase).filter((meal) =>
+    meal.includes(mealInput.toLowerCase())
+  );
 
   return (
-    <div className="progress-page">
-      <h2 className="progress-title">Your Diet Progress</h2>
-      <p className="progress-subtitle">
-        {totalCalories} / {targetCalories} kcal consumed
-      </p>
+    <div className="progress-container">
+      <h2>Daily Nutrition Progress</h2>
 
-      {/* Progress Bar */}
-      <div className="progress-bar-container">
-        <div
-          className="progress-bar-fill"
-          style={{ width: `${progressPercent}%` }}
-        >
-          {Math.round(progressPercent)}%
-        </div>
+      {/* Circular Progress */}
+      <div className="progress-ring">
+        <svg>
+          <circle cx="80" cy="80" r="70"></circle>
+          <circle
+            cx="80"
+            cy="80"
+            r="70"
+            style={{ strokeDashoffset: 440 - (440 * progress) / 100 }}
+          ></circle>
+        </svg>
+        <div className="progress-text">{progress}%</div>
       </div>
+      <p className="calories">{consumed} / {goal} kcal</p>
 
-      {/* Meal Input Box */}
-      <div className="meal-input-section">
+      {/* Meal Input */}
+      <div className="meal-inputs">
         <input
           type="text"
-          placeholder="Meal Name"
-          value={mealName}
-          onChange={(e) => setMealName(e.target.value)}
-          className="meal-input"
+          placeholder="Enter meal name"
+          value={mealInput}
+          onChange={(e) => setMealInput(e.target.value)}
         />
-        <input
-          type="number"
-          placeholder="Calories"
-          value={mealCalories}
-          onChange={(e) => setMealCalories(e.target.value)}
-          className="meal-input"
-        />
-        <button onClick={handleAddMeal} className="add-meal-btn">Add Meal</button>
-      </div>
-
-      {/* Meals List */}
-      <div className="meals-section">
-        <h3 className="meals-title">Meals Consumed:</h3>
-        {meals.length > 0 ? (
-          <ul className="meals-list">
-            {meals.map((meal, index) => (
-              <li key={index} className="meal-item">
-                <span className="meal-name">{meal.name}</span>
-                <span className="meal-calories">{meal.calories} kcal</span>
+        <button onClick={addMeal}>Add Meal</button>
+        {mealInput && suggestedMeals.length > 0 && (
+          <ul className="suggestions">
+            {suggestedMeals.slice(0, 5).map((meal, index) => (
+              <li key={index} onClick={() => setMealInput(meal)}>
+                {meal}
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="no-meals">No meals recorded yet.</p>
         )}
+      </div>
+
+      {/* Meal Cards */}
+      <div className="meal-cards">
+        {meals.map((meal, index) => (
+          <div key={index} className="meal-card">
+            <h4>{meal.name}</h4>
+            <p>{meal.calories} kcal</p>
+          </div>
+        ))}
       </div>
     </div>
   );
 }
+ 
